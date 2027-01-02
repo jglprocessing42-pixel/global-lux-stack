@@ -1,3 +1,10 @@
+# Updated 2027-01-02 by Hark (timestamped intentional overwrite, approved "fix all errors" pass).
+# Fixes: (1) YAML syntax error `${{ matrix.language }` (missing brace) made every run fail before any job started.
+#        (2) This repo holds no JavaScript/Python source yet, so CodeQL for those languages had nothing to scan.
+#            It now scans the GitHub Actions workflows ("actions" language). Add 'javascript' / 'python' back
+#            to the matrix once source files in those languages exist.
+#        (3) Private repos without (paid) GitHub Advanced Security cannot upload results, so upload is skipped
+#            there; the analysis still runs and fails on real errors.
 name: CodeQL
 on:
   push:
@@ -6,6 +13,7 @@ on:
     branches: [main, master]
   schedule:
     - cron: '30 1 * * 0'
+  workflow_dispatch:
 jobs:
   analyze:
     name: Analyze
@@ -17,11 +25,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: ['javascript', 'python']
+        language: ['actions']
     steps:
       - uses: actions/checkout@v4
-      - uses: github/codeql-action/init@v3
+      - uses: github/codeql-action/init@v4
         with:
-          languages: ${{ matrix.language }
-      - uses: github/codeql-action/autobuild@v3
-      - uses: github/codeql-action/analyze@v3
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}
+          upload: ${{ github.event.repository.private && 'never' || 'always' }}

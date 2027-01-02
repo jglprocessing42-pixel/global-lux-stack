@@ -1,15 +1,19 @@
+# Updated 2027-01-02 by Hark (timestamped intentional overwrite).
+# The npm and pip entries are paused (commented out, not removed): this repo has no package.json or
+# requirements file yet, so every Dependabot npm/pip run failed with "dependency file not found".
+# Uncomment them when a package.json / requirements.txt is added.
 version: 2
 updates:
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: daily
-    open-pull-requests-limit: 10
-  - package-ecosystem: pip
-    directory: /
-    schedule:
-      interval: daily
-    open-pull-requests-limit: 10
+  # - package-ecosystem: npm
+  #   directory: /
+  #   schedule:
+  #     interval: daily
+  #   open-pull-requests-limit: 10
+  # - package-ecosystem: pip
+  #   directory: /
+  #   schedule:
+  #     interval: daily
+  #   open-pull-requests-limit: 10
   - package-ecosystem: github-actions
     directory: /
     schedule:
